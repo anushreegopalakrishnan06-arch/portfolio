@@ -218,6 +218,5 @@
 }
 
 [id]{scroll-margin-top:82px}
-div[aria-hidden].absolute.inset-0:empty{background:url(/portrait.png) center / 88% auto no-repeat}
 @media(min-width:768px){div[aria-hidden].absolute.inset-0.z-0:empty{background-position:right center;background-size:40% auto}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
