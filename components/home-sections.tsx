@@ -1,8 +1,14 @@
+import {ProfileLink} from "./profile-links"
 import Link from "next/link"
 import { ArrowLink } from "@/components/arrow-link"
 import { Container } from "@/components/grid-container"
 export function ProofStats(){
- const stats=[{value:"115",label:"MRI test cases segmented"},{value:"10",label:"Fabric defect classes"},{value:"04",label:"Agents in Novaventure"},{value:"02",label:"Research papers"}]
+ const stats=[
+  {value:"7",label:"Featured Projects"},
+  {value:"4",label:"Hackathons"},
+  {value:"2",label:"Published Papers"},
+  {value:"2028",label:"B.Tech AI & Data Science · Expected Graduation"}
+ ]
   return (
     <Container>
       <div className="grid grid-cols-2 md:grid-cols-4">
@@ -108,6 +114,8 @@ export async function ContactCta() {
                 {link.label}
               </Link>
             ))}
+            <ProfileLink account="kaggle" button/>
+            <ProfileLink account="aws" button/>
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@ import Link from "next/link"
 import { Menu } from "lucide-react"
 import { Container } from "@/components/grid-container"
 import { PixelArrow } from "@/components/pixel-arrow"
-const navItems=["Projects","About","Research","Achievements","Skills","Certificates","Contact"].map(key=>({key,href:"#"+key.toLowerCase()}))
+const navItems=["Projects","About","Research","Achievements","Timeline","Certificates","Contact"].map(key=>({key,href:"/"+key.toLowerCase()+"/"}))
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 w-full bg-background/80 backdrop-blur">
@@ -13,7 +13,7 @@ export function SiteHeader() {
         <nav className="relative flex h-full justify-between">
           <div className="flex h-full w-[180px] items-center border-line lg:w-[215px] lg:border-r">
             <Link
-              href={"#top"}
+              href="/"
               className="group inline-flex h-full items-center gap-3 px-4 transition-colors lg:hover:bg-primary/5"
               aria-label="Anushree Gopalakrishnan — Home"
             >
@@ -28,7 +28,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex h-16 items-center gap-1 px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent/10 hover:text-foreground lg:px-2 xl:px-4"
+                className="inline-flex h-16 items-center gap-1 px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent/10 hover:text-foreground lg:px-2 xl:px-3"
               >
                 {item.key}
               </Link>
@@ -45,14 +45,14 @@ export function SiteHeader() {
               <PixelArrow />
             </Link>
           </div>
-          <details onClick={e=>{if((e.target as Element).closest("a")) e.currentTarget.open=false}} className="ml-auto flex items-center lg:hidden">
+          <details onClick={e=>{if((e.target as Element).closest("a")) e.currentTarget.open=false}} className="ml-auto lg:hidden">
             <summary
               className="flex h-16 w-16 cursor-pointer list-none items-center justify-center text-foreground/70 transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden"
-              aria-label="Open menu"
+              aria-label="Navigation menu"
             >
               <Menu className="h-5 w-5" />
             </summary>
-            <div className="absolute left-0 right-0 top-full border-t border-line bg-background">
+            <div className="absolute left-0 right-0 top-full max-h-[calc(100dvh-82px)] overflow-y-auto border-t border-line bg-background">
               <Container innerClassName="px-4 py-4 lg:hidden">
                 <div className="flex flex-col">
                   {navItems.map((item) => (

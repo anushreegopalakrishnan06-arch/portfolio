@@ -3,8 +3,8 @@ import {useEffect,useRef} from "react"
 import {cn} from "@/lib/utils"
 
 // Keep the original hero API for the desktop and mobile layouts.
-export function LiquidHero({imagePath,imageAlign,className,fillFactor=.92}:{
- imagePath:string; imageAlign:"right"|"center"; className?:string; fillFactor?:number
+export function LiquidHero({imageAlign,className}:{
+ imageAlign:"right"|"center"; className?:string;
 }){
  const ref=useRef<HTMLCanvasElement>(null)
  useEffect(()=>{
@@ -128,17 +128,13 @@ export function LiquidHero({imagePath,imageAlign,className,fillFactor=.92}:{
    motion.removeEventListener("change",refresh)
   }
  },[imageAlign])
- const right=imageAlign==="right"
+
  return <div data-network="" className={cn("absolute inset-0",className)}>
   <canvas ref={ref} tabIndex={0} role="button" aria-label="Add a network node with Enter or Space. Escape clears the network." className="absolute inset-0 h-full w-full cursor-crosshair focus-visible:outline-cyan-300"/>
   <div className="absolute bottom-1 right-1 z-10 flex items-center gap-2 bg-black/80 px-2 py-1 font-mono text-[10px] text-cyan-100 md:bottom-10 md:right-10 md:text-xs">
    <span className="pointer-events-none">Tap to add or remove a node</span>
    <button type="button" className="border border-cyan-200/40 px-2 py-2 hover:bg-cyan-200/20">Reset</button>
   </div>
-  <img alt="Anushree Gopalakrishnan" src={imagePath} className="pointer-events-none absolute top-1/2 object-cover" style={{
-    width:right?"clamp(108px,12vw,164px)":"min(104px,38%)",maxHeight:"90%",left:right?"78%":"50%",
-    transform:"translate(-50%,-50%)",borderRadius:"50%",aspectRatio:"1",
-    boxShadow:"0 0 0 1px #83e4ff88,0 0 60px #57ccff30"
-  }}/>
  </div>
 }
+
