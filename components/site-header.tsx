@@ -3,7 +3,7 @@ import Link from "next/link"
 import { Menu } from "lucide-react"
 import { Container } from "@/components/grid-container"
 import { PixelArrow } from "@/components/pixel-arrow"
-const navItems=["Projects","About","Research","Achievements","Skills","Contact"].map(key=>({key,href:"#"+key.toLowerCase()}))
+const navItems=["Projects","About","Research","Achievements","Skills","Certificates","Contact"].map(key=>({key,href:"#"+key.toLowerCase()}))
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 w-full bg-background/80 backdrop-blur">
@@ -28,7 +28,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex h-16 items-center gap-1 px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent/10 hover:text-foreground lg:px-3.5 xl:px-5"
+                className="inline-flex h-16 items-center gap-1 px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent/10 hover:text-foreground lg:px-2 xl:px-4"
               >
                 {item.key}
               </Link>

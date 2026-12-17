@@ -89,8 +89,8 @@ export function HeroContent({
         </div>
 
         <div className="relative mb-8 mt-8 md:hidden">
-          <div className="mx-auto w-[68vw]">
-            <div className="relative aspect-[1.03]">
+          <div className="mx-auto w-[94vw] max-w-[420px]">
+            <div className="relative aspect-[1.22]">
               <LiquidHero
                 imagePath="/portrait.png"
                 imageAlign="center"
