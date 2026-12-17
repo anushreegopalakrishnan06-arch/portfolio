@@ -1,3 +1,4 @@
+import {Certificates} from "@/components/certificates"
 import {Presentation} from "lucide-react"
 import { Hero } from "@/components/hero"
 import { Container, SectionGap } from "@/components/grid-container"
@@ -21,7 +22,7 @@ function Panel({index}:{index:number}){
  <div className="border-b border-line p-8 md:p-10 lg:border-b-0 lg:border-r">
  <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{title}</p>
  <h2 className="mt-3 text-3xl tracking-tight md:text-4xl">{["","Published work","Leadership & hackathons","Anushree Gopalakrishnan"][index]}</h2>
- </div><div className="divide-y divide-line">{items.map(([name,tag,body],i)=>
+ </div><div className="divide-y divide-line">{items.filter(([name])=>name!=="Additional training").map(([name,tag,body],i)=>
  <article key={name} className="p-8 md:p-10">
  {name.startsWith("AWS ")&&<img src={awsLogo} alt="AWS" width="76" className="mb-4 rounded-lg bg-white p-2"/>}
  {body.includes("GDG Hackathon")&&<GDGLogo/>}
@@ -40,6 +41,7 @@ export default function Home(){
  <h3 className="my-3 text-3xl">{name}</h3><p className="max-w-3xl text-foreground/80">{body}</p></Container>
  <SectionGap/><Panel index={2}/><SectionGap/><Panel index={1}/><SectionGap/>
  <div id="skills"><SkillsSection/></div><SectionGap/>
+ <Certificates/><SectionGap/>
  <div id="contact"><ContactCta/></div></main>
  <footer className="flex justify-between px-8 py-12 font-mono text-xs uppercase tracking-widest"><span>© Anushree Gopalakrishnan</span><a href="#top">Back to top ↑</a></footer></div>
 }
