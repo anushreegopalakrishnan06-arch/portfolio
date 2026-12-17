@@ -1,1 +1,1 @@
-export default {output:"export", outputFileTracingRoot:process.cwd(), devIndicators:false}
+export default {output:"export", trailingSlash:true, outputFileTracingRoot:process.cwd(), devIndicators:false}
