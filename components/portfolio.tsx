@@ -22,7 +22,7 @@ const post=(id:string)=>"https://www.linkedin.com/feed/update/urn:li:activity:"+
 const events=[
  ["OffCampus Bengaluru · AWS","Top 50 of 2,370 applicants","I was selected as one of 50 student builders for OffCampus Bengaluru on December 6, 2026. At the GrowthX event sponsored by AWS, I pitched my work, compared projects with other builders and met the AWS team.","7536804754425868290"],
  ["AWS Winter Hacks 2026","WeMakeDevs × AWS Builder Center","For Secret Santa, Sorted, I designed a timed reveal that keeps gift assignments private, even from the organiser.",""],
- ["AWS User Group at ShellKode","December 19, 2026 · Community meetup","I joined the local AWS community at ShellKode for the December re:Invent meetup.",""],
+ ["AWS User Group at ShellKode","December 19, 2026 · Community meetup","I joined the local AWS community at ShellKode for the December re:Invent meetup.","7540471666204700672"],
  ["IIT Hackathon · Pixels to Prognosis","Round 2 · Kaggle","My Brain Tumour Segmentation model produced masks for all 115 test cases, identifying the whole tumour, tumour core and enhancing tumour.",""],
  ["HackerRank Orchestrate","December 2026 · Hackathon submission","I submitted my Budget Optimization Agent for the “Are the Campaigns Working?” challenge. The task was to allocate remaining ad budgets across 30 client campaigns while protecting each client’s priority metric.",""],
  ["WhizzHack ’26","Best Performer and Whizz Trailblazer","My team combined AI and cybersecurity to build a prototype in 12 hours at Erode Sengunthar Engineering College. We competed alongside more than 40 teams.","7508800084671918081"],
