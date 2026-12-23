@@ -1,9 +1,9 @@
 import {Certificates} from "@/components/certificates"
-import {ChartPie} from "lucide-react"
+
 import { Hero } from "@/components/hero"
 import { Container, SectionGap } from "@/components/grid-container"
 import { SiteHeader } from "@/components/site-header"
-import { FeaturedProjects } from "@/components/featured-products"
+import { FeaturedProjects, ChallengeLogo } from "@/components/featured-products"
 import { ProofStats, SkillsSection, ContactCta } from "@/components/home-sections"
 import { sections } from "@/lib/profile"
 
@@ -26,8 +26,8 @@ const events=[
  ["IIT Hackathon · Pixels to Prognosis","Round 2 · Kaggle","My Brain Tumour Segmentation model produced masks for all 115 test cases, identifying the whole tumour, tumour core and enhancing tumour.",""],
  ["HackerRank Orchestrate","December 2026 · Hackathon submission","I submitted my Budget Optimization Agent for the “Are the Campaigns Working?” challenge. The task was to allocate remaining ad budgets across 30 client campaigns while protecting each client’s priority metric.",""],
  ["WhizzHack ’26","Best Performer and Whizz Trailblazer","My team combined AI and cybersecurity to build a prototype in 12 hours at Erode Sengunthar Engineering College. We competed alongside more than 40 teams.","7508800084671918081"],
- ["PromptWars × GDG on Campus","CIT","I worked with two teammates to prototype an AI application in a day using Google Antigravity.","7511821448366288896"],
- ["GDG Hackathon","GRD","I participated in a local developer hackathon at GRD.",""]
+ ["PromptWars × GDG on Campus","CIT","My two teammates and I used Google Antigravity to prototype Placement360 AI, a personalised placement preparation platform, in one day.","7511821448366288896"],
+ ["GDG Hackathon","GRD","At Build with AI: Code for Communities, my team, AI Rangers, built MediExplain AI to explain medical reports in plain language.",""]
 ]
 const timeline=[
  ["2024","Started my B.Tech","Artificial Intelligence and Data Science at Sri Shakthi Institute of Engineering and Technology."],
@@ -74,12 +74,13 @@ function Events(){
  {events.map(([name,tag,body,id],i)=><article className="p-8 md:p-10" key={name}>
  {name.includes("GDG")&&<GDGLogo/>}
  {(name.startsWith("OffCampus")||name.startsWith("AWS"))&&<img src={awsLogo} alt="AWS" width="76" className="mb-4 rounded-lg bg-white p-2"/>}
- {name.startsWith("HackerRank")&&<ChartPie className="mb-4 text-emerald-300" size={38}/>}<p className={small}>{tag}</p><h3 className="my-3 text-2xl">{name}</h3>
+ {(name.startsWith("IIT")||name.startsWith("HackerRank"))&&<div className="mb-4"><ChallengeLogo iit={name.startsWith("IIT")}/></div>}<p className={small}>{tag}</p><h3 className="my-3 text-2xl">{name}</h3>
  <p className="leading-relaxed text-foreground/80">{body}</p>
  {name.startsWith("AWS Winter")&&<a className="group mt-4 inline-block" href={github+"/AWS_WinterHacks"}><ArrowLink>Secret Santa, Sorted on GitHub</ArrowLink></a>}
  {name.startsWith("AWS Winter")&&<a className="group mt-4 ml-4 inline-block" target="_blank" rel="noopener noreferrer" href="/winter-hacks.png"><ArrowLink>View certificate</ArrowLink></a>}
  {name.startsWith("IIT")&&<a className="group mt-4 inline-block" href={github+"/IIT_Brain_Tumour_Segmentation"}><ArrowLink>Brain Tumour Segmentation on GitHub</ArrowLink></a>}
  {name.startsWith("HackerRank")&&<a className="group mt-4 inline-block" href={github+"/Budget_Optimization_Agent"}><ArrowLink>View submission on GitHub</ArrowLink></a>}
+ {name.includes("GDG")&&<a className="group mr-6 mt-4 inline-block" href={tag==="CIT"?"https://github.com/HARISH19819/PromptWars-X-GenAI":github+"/MediExplain-AI"}><ArrowLink>{tag==="CIT"?"Placement360 AI":"MediExplain AI"} on GitHub</ArrowLink></a>}
  {id&&<a href={post(id)} className="group mt-4 inline-block"><ArrowLink>Read on LinkedIn</ArrowLink></a>}</article>)}</Split>
 }
 function Timeline(){
