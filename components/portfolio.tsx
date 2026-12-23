@@ -27,7 +27,7 @@ const events=[
  ["HackerRank Orchestrate","December 2026 · Hackathon submission","I submitted my Budget Optimization Agent for the “Are the Campaigns Working?” challenge. The task was to allocate remaining ad budgets across 30 client campaigns while protecting each client’s priority metric.",""],
  ["WhizzHack ’26","Best Performer and Whizz Trailblazer","My team combined AI and cybersecurity to build a prototype in 12 hours at Erode Sengunthar Engineering College. We competed alongside more than 40 teams.","7508800084671918081"],
  ["PromptWars × GDG on Campus","CIT","My two teammates and I used Google Antigravity to prototype Placement360 AI, a personalised placement preparation platform, in one day.","7511821448366288896"],
- ["GDG Hackathon","GRD","At Build with AI: Code for Communities, my team, AI Rangers, built MediExplain AI to explain medical reports in plain language.",""]
+ ["GDG Hackathon","GRD","At Build with AI: Code for Communities, my team, AI Rangers, built MediExplain AI to explain medical reports in plain language.","7493904236838010880"]
 ]
 const timeline=[
  ["2024","Started my B.Tech","Artificial Intelligence and Data Science at Sri Shakthi Institute of Engineering and Technology."],
