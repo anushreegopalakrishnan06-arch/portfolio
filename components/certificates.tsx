@@ -107,13 +107,6 @@ export function Certificates(){
    <a className="text-sm text-cyan-200 hover:underline" href={linkedin+"details/certifications/"} target="_blank" rel="noopener noreferrer">LinkedIn credentials ↗</a>
   </div>
   <div className="grid gap-px bg-line md:grid-cols-2 xl:grid-cols-3">
-   <article className="grid items-center gap-6 bg-background p-7 md:col-span-2 md:grid-cols-2 xl:col-span-3">
-    <a href="/winter-hacks.png" target="_blank" rel="noopener noreferrer"><img className="w-full max-w-md rounded-lg" src="/winter-hacks.png" width="2000" height="1414" loading="lazy" alt="View Anushree G’s Winter Hacks participation certificate at full size"/></a>
-    <div><p className="text-sm text-muted-foreground">WeMakeDevs × AWS Builder Center · 21 December 2026</p>
-    <h3 className="my-3 text-2xl">Winter Hacks 2026 · Certificate of Participation</h3>
-    <p className="mb-5 font-mono text-xs">Bharat Builds Tour · Event 03 · BBPSH4R6PY</p>
-    <a className="text-cyan-200 hover:underline" href="https://www.wemakedevs.org/certificates/BBPSH4R6PY" target="_blank" rel="noopener noreferrer">Verify with WeMakeDevs ↗</a></div>
-   </article>
    {credentials.map(([name,issuer,date,url,key])=>
     <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-start gap-4 bg-background p-7 hover:bg-zinc-950 focus-visible:outline-cyan-300">
      <div className="flex items-center gap-3">
