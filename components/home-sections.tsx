@@ -4,8 +4,8 @@ import { ArrowLink } from "@/components/arrow-link"
 import { Container } from "@/components/grid-container"
 export function ProofStats(){
  const stats=[
-  {value:"7",label:"Featured Projects"},
-  {value:"4",label:"Hackathons"},
+  {value:"8",label:"Featured Projects"},
+  {value:"6",label:"Hackathons"},
   {value:"2",label:"Published Papers"},
   {value:"2028",label:"B.Tech AI & Data Science · Expected Graduation"}
  ]

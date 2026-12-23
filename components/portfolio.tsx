@@ -21,6 +21,9 @@ import {ArrowLink} from "@/components/arrow-link"
 const post=(id:string)=>"https://www.linkedin.com/feed/update/urn:li:activity:"+id+"/"
 const events=[
  ["OffCampus Bengaluru · AWS","Top 50 of 2,370 applicants","I was selected as one of 50 student builders for OffCampus Bengaluru on December 6, 2026. At the GrowthX event sponsored by AWS, I pitched my work, compared projects with other builders and met the AWS team.","7536804754425868290"],
+ ["AWS Winter Hacks 2026","WeMakeDevs × AWS Builder Center","For Secret Santa, Sorted, I designed a timed reveal that keeps gift assignments private, even from the organiser.",""],
+ ["AWS User Group at ShellKode","December 19, 2026 · Community meetup","I joined the local AWS community at ShellKode for the December re:Invent meetup.",""],
+ ["IIT Hackathon · Pixels to Prognosis","Round 2 · Kaggle","My Brain Tumour Segmentation model produced masks for all 115 test cases, identifying the whole tumour, tumour core and enhancing tumour.",""],
  ["HackerRank Orchestrate","December 2026 · Hackathon submission","I submitted my Budget Optimization Agent for the “Are the Campaigns Working?” challenge. The task was to allocate remaining ad budgets across 30 client campaigns while protecting each client’s priority metric.",""],
  ["WhizzHack ’26","Best Performer and Whizz Trailblazer","My team combined AI and cybersecurity to build a prototype in 12 hours at Erode Sengunthar Engineering College. We competed alongside more than 40 teams.","7508800084671918081"],
  ["PromptWars × GDG on Campus","CIT","I worked with two teammates to prototype an AI application in a day using Google Antigravity.","7511821448366288896"],
@@ -33,6 +36,8 @@ const timeline=[
  ["September 2026","WhizzHack ’26","Received Best Performer and Whizz Trailblazer recognition."],
  ["December 2026","OffCampus Bengaluru","Selected among 50 student builders from 2,370 applicants for the GrowthX event sponsored by AWS."],
  ["December 12–13, 2026","HackerRank Orchestrate","Submitted my Budget Optimization Agent for the campaign planning challenge."],
+ ["December 19, 2026","AWS community meetup at ShellKode","Joined the AWS User Group for its December re:Invent meetup."],
+ ["December 17–20, 2026","AWS Winter Hacks","Built Secret Santa, Sorted and received a certificate of participation."],
  ["2028","Expected graduation","B.Tech in Artificial Intelligence and Data Science."]
 ]
 const small="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground"
@@ -68,9 +73,12 @@ function Events(){
  return <Split id="achievements" title="Hackathons & events" heading="Selections, submissions & awards.">
  {events.map(([name,tag,body,id],i)=><article className="p-8 md:p-10" key={name}>
  {name.includes("GDG")&&<GDGLogo/>}
- {name.startsWith("OffCampus")&&<img src={awsLogo} alt="AWS" width="76" className="mb-4 rounded-lg bg-white p-2"/>}
+ {(name.startsWith("OffCampus")||name.startsWith("AWS"))&&<img src={awsLogo} alt="AWS" width="76" className="mb-4 rounded-lg bg-white p-2"/>}
  {name.startsWith("HackerRank")&&<ChartPie className="mb-4 text-emerald-300" size={38}/>}<p className={small}>{tag}</p><h3 className="my-3 text-2xl">{name}</h3>
  <p className="leading-relaxed text-foreground/80">{body}</p>
+ {name.startsWith("AWS Winter")&&<a className="group mt-4 inline-block" href={github+"/AWS_WinterHacks"}><ArrowLink>Secret Santa, Sorted on GitHub</ArrowLink></a>}
+ {name.startsWith("AWS Winter")&&<a className="group mt-4 ml-4 inline-block" target="_blank" rel="noopener noreferrer" href="/winter-hacks.png"><ArrowLink>View certificate</ArrowLink></a>}
+ {name.startsWith("IIT")&&<a className="group mt-4 inline-block" href={github+"/IIT_Brain_Tumour_Segmentation"}><ArrowLink>Brain Tumour Segmentation on GitHub</ArrowLink></a>}
  {name.startsWith("HackerRank")&&<a className="group mt-4 inline-block" href={github+"/Budget_Optimization_Agent"}><ArrowLink>View submission on GitHub</ArrowLink></a>}
  {id&&<a href={post(id)} className="group mt-4 inline-block"><ArrowLink>Read on LinkedIn</ArrowLink></a>}</article>)}</Split>
 }
