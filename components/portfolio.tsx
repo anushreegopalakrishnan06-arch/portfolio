@@ -64,10 +64,20 @@ function Leadership(){
  <p className="mt-3 leading-relaxed text-foreground/80">I introduced AWS Builder Center through classroom visits, campus events and short demos. I helped more than 300 students sign up and verify their accounts.</p>
  <div className="mt-5 flex flex-wrap items-center gap-5"><ProfileLink account="aws"/><a className="group" href={post("7531255329318359041")}><ArrowLink>Read my campus story</ArrowLink></a></div></article></Split>
 }
+const publications = [
+ {title:"AI Startup Validation Using Multi-Agents", journal:"JAAFR · October 2026 · JAAFR2610808", summary:"This paper explores how multiple AI agents can work together to evaluate a startup idea.", proof:"/jaafr-startup-validation.jpeg"},
+ {title:"Deep Learning Framework for Accurate Object Detection and Pixel-Level Segmentation using YOLOv8 and SAM", journal:sections[1][1][0][1], summary:sections[1][1][0][2], proof:"/ijarpr-yolov8-sam.jpeg"},
+ {title:sections[1][1][1][0], journal:sections[1][1][1][1], summary:sections[1][1][1][2], proof:null}
+]
 function Research(){
- return <Split id="research" title="Research" heading="Two papers on applied AI.">
- {sections[1][1].map(([name,tag,body])=><article className="p-8 md:p-10" key={name}>
- <p className={small}>{tag}</p><h3 className="my-3 text-2xl">{name}</h3><p className="leading-relaxed text-foreground/80">{body}</p></article>)}<div className="p-8 md:p-10"><ProfileLink account="kaggle"/></div></Split>
+ return <Split id="research" title="Research" heading="Three papers on applied AI.">
+ {publications.map(({title,journal,summary,proof})=><article className="p-8 md:p-10" key={title}>
+ <p className={small}>{journal}</p><h3 className="my-3 text-2xl">{title}</h3>
+ <p className="leading-relaxed text-foreground/80">{summary}</p>
+ {proof && <a className="group mt-6 flex flex-wrap items-center gap-4 text-cyan-200" href={proof} target="_blank" rel="noopener noreferrer" aria-label={"View publication certificate for "+title}>
+ <img src={proof} width="120" height="85" alt="" loading="lazy" className="rounded-md border border-line"/>
+ <ArrowLink>View publication certificate</ArrowLink></a>}
+ </article>)}<div className="p-8 md:p-10"><ProfileLink account="kaggle"/></div></Split>
 }
 function Events(){
  return <Split id="achievements" title="Hackathons & events" heading="Selections, submissions & awards.">
@@ -95,7 +105,7 @@ function Follow(){
 const groups=[
  ["Explore",["Projects","/projects/"],["Timeline","/timeline/"],["About","/about/"],["Achievements","/achievements/"],["Certificates","/certificates/"]],
  ["Projects",...sections[0][1].map(row=>[row[0],github+"/"+row[3]])],
- ["Research",["Computer vision","/research/"],["EDUNEXA","/research/"]],
+ ["Research",["Startup validation","/research/"],["Computer vision","/research/"],["EDUNEXA","/research/"]],
  ["Elsewhere",["GitHub",github],["LinkedIn",linkedin],["Kaggle",profiles.kaggle.url],["AWS Builder Center",profiles.aws.url],["Contact","/contact/"]]
 ] as const
 function Footer(){
